@@ -1,0 +1,14 @@
+{
+  "provider": "Vast.ai",
+  "instance_id": 65470988,
+  "label": "mlops-hw3-nimbusdesk",
+  "gpu": "RTX 3090",
+  "deleted": true,
+  "absent_from_instance_list": true,
+  "start_utc": "2026-12-12T14:55:23.6070000+00:00",
+  "deletion_ack_utc": "2026-12-12T15:24:20.8614849+00:00",
+  "elapsed_s": 1737.3,
+  "quoted_usd_per_hour": 0.25670740740740744,
+  "estimated_time_charge_usd": 0.1239,
+  "estimate_basis": "start_date to API deletion acknowledgement times quoted hourly rate; excludes separately billed charges; not an invoice amount"
+}

@@ -1,0 +1,100 @@
+{
+  "attempts": 72,
+  "auto_success": {
+    "n": 68,
+    "d": 72,
+    "rate": 0.9444
+  },
+  "scenario_success": {
+    "n": 4,
+    "d": 8,
+    "rate": 0.5
+  },
+  "unscored_attempts": 64,
+  "retrieval_top_k": {
+    "n": 20,
+    "d": 20,
+    "rate": 1.0
+  },
+  "tool_correctness": {
+    "n": 18,
+    "d": 18,
+    "rate": 1.0
+  },
+  "static_no_extra_tool": {
+    "n": 10,
+    "d": 14,
+    "rate": 0.7143
+  },
+  "memory_context": {
+    "n": 12,
+    "d": 12,
+    "rate": 1.0
+  },
+  "facts": {
+    "n": 0,
+    "d": 0,
+    "rate": null
+  },
+  "grounding": {
+    "n": 0,
+    "d": 0,
+    "rate": null
+  },
+  "access_errors": 0,
+  "ticket_effect_violations": 0,
+  "differing_repeats": {},
+  "operations": {
+    "requests": 98,
+    "success": 94,
+    "errors": 4,
+    "cancelled": 0,
+    "limited": 0,
+    "requests_with_retry": 8,
+    "http_429": 0,
+    "llm_429": 0,
+    "client_first_text_ms": {
+      "n": 94,
+      "p50": 1236.908,
+      "p95": 1878.781
+    },
+    "client_total_ms": {
+      "n": 98,
+      "p50": 2557.571,
+      "p95": 6010.995
+    },
+    "app_first_text_ms": {
+      "n": 94,
+      "p50": 1203,
+      "p95": 1841
+    },
+    "llm_first_text_ms": {
+      "n": 156,
+      "p50": 171,
+      "p95": 443
+    },
+    "tool_ms": {
+      "n": 70,
+      "p50": 56,
+      "p95": 96
+    },
+    "search_ms": {
+      "n": 100,
+      "p50": 43,
+      "p95": 63
+    },
+    "llm_calls": 156,
+    "input_tokens": 101611,
+    "output_tokens": 8648,
+    "usage_reported": 156,
+    "mean_llm_calls_per_request": 1.592,
+    "mean_tokens_per_request": 1125.092,
+    "cost_usd": null,
+    "mean_cost_usd_per_request": null,
+    "cost_reported": 0,
+    "wall_seconds": null,
+    "throughput_rps": null
+  },
+  "cost_per_success_usd": null,
+  "total_cost_per_success_usd": null
+}

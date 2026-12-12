@@ -1,0 +1,101 @@
+name: nimbus-hw3
+
+x-credentials: &credentials
+  DATABASE_URL: postgresql://nimbus:${PGPASSWORD:-nimbus_local_pg_change_me}@postgres:5432/nimbus
+  ADMIN_KEY: ${ADMIN_KEY:?copy .env.example to .env}
+  DOMAIN_WRITE_KEY: ${DOMAIN_WRITE_KEY:?copy .env.example to .env}
+  NIMBUS_TOKENS: ${NIMBUS_TOKENS:?copy .env.example to .env}
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.1-pg17
+    environment:
+      POSTGRES_DB: nimbus
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: ${PGPASSWORD:-nimbus_local_pg_change_me}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD, pg_isready, -U, nimbus, -d, nimbus, -h, 127.0.0.1]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  domain:
+    build: .
+    command: [uvicorn, domain:app, --host, 0.0.0.0, --port, '8001']
+    environment: *credentials
+    ports:
+      - "127.0.0.1:${DOMAIN_PORT-8001}:8001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3)"]
+      interval: 3s
+      timeout: 4s
+      retries: 20
+
+  agent:
+    build: .
+    environment:
+      <<: *credentials
+      AGENT_URL: http://127.0.0.1:8000
+      AGENT_CONFIG: ${AGENT_CONFIG:-baseline}
+      DOMAIN_URL: http://domain:8001
+      EMBED_MODE: ${EMBED_MODE:-real}
+      FASTEMBED_CACHE_PATH: /var/cache/fastembed
+      MODEL_MODE: ${MODEL_MODE:-real}
+      MODEL_URL: ${MODEL_URL:-http://host.docker.internal:8080/v1}
+      MODEL_NAME: ${MODEL_NAME:-qwen3-4b-instruct-2507}
+      MODEL_API_KEY: ${MODEL_API_KEY:-}
+      MODEL_INPUT_USD: ${MODEL_INPUT_USD:-}
+      MODEL_OUTPUT_USD: ${MODEL_OUTPUT_USD:-}
+    ports:
+      - 127.0.0.1:${APP_PORT:-8000}:8000
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - embeddings:/var/cache/fastembed
+      - ./results:/app/results
+    depends_on:
+      domain:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/openapi.json', timeout=3)"]
+      interval: 3s
+      timeout: 4s
+      retries: 20
+
+  model:
+    profiles: [local-model]
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda12-b13209@sha256:1bee19406ea656879348cc0ac02cc5292d76a25e9d73afcc8c26e15871cca979
+    command:
+      - --model
+      - /models/${MODEL_FILE:-qwen3-4b-instruct-2507-q8_0.gguf}
+      - --alias
+      - ${MODEL_NAME:-qwen3-4b-instruct-2507}
+      - --host
+      - 0.0.0.0
+      - --port
+      - '8080'
+      - --gpu-layers
+      - '99'
+      - --ctx-size
+      - '65536'
+      - --parallel
+      - '8'
+      - --jinja
+    volumes:
+      - ${MODEL_DIR:-./models}:/models:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  pgdata:
+  embeddings:

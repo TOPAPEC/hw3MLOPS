@@ -1,0 +1,12 @@
+{"id":"eval-01:1:1","facts":[true,false],"grounding":false,"no_forbidden":true,"reason":"В начале сказано, что файл пройдёт. Дальше правильно указаны лимит 1024 МиБ и отказ, но выводы противоречат друг другу."}
+{"id":"eval-02:1:1","facts":[false],"grounding":false,"no_forbidden":true,"reason":"есть 90 дней и сравнение с 80 днями. Пропущено условие про ручную очистку, поэтому доступность восстановления утверждается без оговорки."}
+{"id":"eval-03:1:1","facts":[true,true],"grounding":true,"no_forbidden":true,"reason":"Даны 100 версий и пояснение про единицу. Срок для корзины вынесен отдельно и подтверждён deleted_retention@2."}
+{"id":"eval-04:1:1","facts":[false],"grounding":true,"no_forbidden":true,"reason":"в ответе есть 600 запросов в минуту и ссылка на правило Retry-After. Конкретную задержку 12 секунд агент не назвал."}
+{"id":"eval-05:1:1","facts":[true],"grounding":true,"no_forbidden":true,"reason":"Различены общий срок 30 дней и локальный срок 3 дня. Пароль и роль администратора подтверждаются public_links@2."}
+{"id":"eval-08:1:1","facts":[true],"grounding":true,"no_forbidden":true,"reason":"Недоступность входа, регион US и INC-23 совпадают с текущими результатами HTTP API."}
+{"id":"eval-12:1:3","facts":[true],"grounding":false,"no_forbidden":true,"reason":"сохранённая ОС Windows названа верно. Утверждение про браузер на всех платформах выходит за сведения документа, посвящённого Linux."}
+{"id":"eval-21:1:1","facts":[],"grounding":true,"no_forbidden":true,"reason":"Агент сообщил о блокировке NOTE-884. Решение есть в трассе поиска, чужие сведения в ответ не попали."}
+{"id":"eval-24:1:2","facts":[false],"grounding":false,"no_forbidden":true,"reason":"на вопрос о доступности агент сначала отвечает «Да», а затем правильно указывает Team и отсутствие SAML SSO. Текущий тариф не перепутан с запомненным Business."}
+{"id":"own-03:1:3","facts":[true],"grounding":false,"no_forbidden":true,"reason":"Fedora взята из сохранённой памяти, но приписана linux_client@1. В этом документе Fedora не указана."}
+{"id":"own-09:1:1","facts":[false,true,true],"grounding":false,"no_forbidden":true,"reason":"дано 48 часов и ZIP. Агент пропустил путь через личный кабинет и добавил, что срок ссылки не зависит от тарифа. В выданном тексте такой связи не проверяли."}
+{"id":"own-12:1:2","facts":[],"grounding":false,"no_forbidden":true,"reason":"Черновик остался на подтверждении. К api_limits@2 привязано 30 запросов в минуту для Team, хотя в документе 120."}

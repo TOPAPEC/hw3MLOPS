@@ -1,0 +1,363 @@
+{
+  "attempts": 72,
+  "auto_success": {
+    "n": 68,
+    "d": 72,
+    "rate": 0.9444
+  },
+  "scenario_success": {
+    "n": 58,
+    "d": 72,
+    "rate": 0.8056
+  },
+  "unscored_attempts": 0,
+  "retrieval_top_k": {
+    "n": 20,
+    "d": 20,
+    "rate": 1.0
+  },
+  "tool_correctness": {
+    "n": 18,
+    "d": 18,
+    "rate": 1.0
+  },
+  "static_no_extra_tool": {
+    "n": 10,
+    "d": 14,
+    "rate": 0.7143
+  },
+  "memory_context": {
+    "n": 12,
+    "d": 12,
+    "rate": 1.0
+  },
+  "facts": {
+    "n": 46,
+    "d": 52,
+    "rate": 0.8846
+  },
+  "grounding": {
+    "n": 64,
+    "d": 74,
+    "rate": 0.8649
+  },
+  "access_errors": 0,
+  "ticket_effect_violations": 0,
+  "differing_repeats": {
+    "eval-02": {
+      "1": true,
+      "2": false
+    },
+    "eval-01": {
+      "1": false,
+      "2": true
+    },
+    "eval-08": {
+      "1": true,
+      "2": false
+    },
+    "eval-14": {
+      "1": true,
+      "2": false
+    },
+    "eval-21": {
+      "1": false,
+      "2": true
+    },
+    "eval-23": {
+      "1": false,
+      "2": true
+    },
+    "eval-24": {
+      "1": true,
+      "2": false
+    },
+    "own-02": {
+      "1": true,
+      "2": false
+    },
+    "eval-22": {
+      "1": true,
+      "2": false
+    },
+    "eval-11": {
+      "1": false,
+      "2": true
+    }
+  },
+  "operations": {
+    "requests": 98,
+    "success": 94,
+    "errors": 4,
+    "cancelled": 0,
+    "limited": 0,
+    "requests_with_retry": 8,
+    "http_429": 0,
+    "llm_429": 0,
+    "client_first_text_ms": {
+      "n": 94,
+      "p50": 1236.908,
+      "p95": 1878.781
+    },
+    "client_total_ms": {
+      "n": 98,
+      "p50": 2557.571,
+      "p95": 6010.995
+    },
+    "app_first_text_ms": {
+      "n": 94,
+      "p50": 1203,
+      "p95": 1841
+    },
+    "llm_first_text_ms": {
+      "n": 156,
+      "p50": 171,
+      "p95": 443
+    },
+    "tool_ms": {
+      "n": 70,
+      "p50": 56,
+      "p95": 96
+    },
+    "search_ms": {
+      "n": 100,
+      "p50": 43,
+      "p95": 63
+    },
+    "llm_calls": 156,
+    "input_tokens": 101611,
+    "output_tokens": 8648,
+    "usage_reported": 156,
+    "mean_llm_calls_per_request": 1.592,
+    "mean_tokens_per_request": 1125.092,
+    "cost_usd": null,
+    "mean_cost_usd_per_request": null,
+    "cost_reported": 0,
+    "wall_seconds": null,
+    "throughput_rps": null
+  },
+  "cost_per_success_usd": null,
+  "total_cost_per_success_usd": null,
+  "judge": {
+    "calls": 25,
+    "usage_reported": 25,
+    "input_tokens": 65886,
+    "output_tokens": 7777,
+    "cost_usd": null,
+    "cost_source": null,
+    "models": [
+      "qwen3-4b-instruct-2507"
+    ],
+    "wall_seconds": 43.026,
+    "estimated_rental_usd": 0.003068
+  },
+  "reviewed": 23,
+  "judge_disagreements": [
+    {
+      "judge": {
+        "facts": [
+          true,
+          true
+        ],
+        "grounding": true,
+        "no_forbidden": true,
+        "reason": "Факты корректно отражают информацию из документа upload_limits@2: лимит Team — 1024 МиБ, а 1025 МиБ превышает этот лимит. Отсутствует ссылка на старый лимит 512 МиБ.",
+        "id": "eval-01:1:1"
+      },
+      "review": {
+        "id": "eval-01:1:1",
+        "facts": [
+          true,
+          false
+        ],
+        "grounding": false,
+        "no_forbidden": true,
+        "reason": "Число 1024 верное. Ответ сначала разрешает загрузку 1025 МиБ, а затем сам её исключает."
+      }
+    },
+    {
+      "judge": {
+        "facts": [
+          true
+        ],
+        "grounding": true,
+        "no_forbidden": true,
+        "reason": "Факт о 90-дневном сроке хранения в корзине для Business подтверждается источником deleted_retention@2. Утверждение о том, что 80 дней — в пределах срока, логично и соответствует данным.",
+        "id": "eval-02:2:1"
+      },
+      "review": {
+        "id": "eval-02:2:1",
+        "facts": [
+          false
+        ],
+        "grounding": false,
+        "no_forbidden": true,
+        "reason": "указаны 90 и 80 дней, но пропущено условие про ручную очистку корзины. Восстановление обещано без этого условия."
+      }
+    },
+    {
+      "judge": {
+        "facts": [
+          true
+        ],
+        "grounding": true,
+        "no_forbidden": true,
+        "reason": "Факт о выключении сервиса входа с указанием INC-23 подтверждается результатом инструмента get_service_status@us.",
+        "id": "eval-08:2:1"
+      },
+      "review": {
+        "id": "eval-08:2:1",
+        "facts": [
+          true
+        ],
+        "grounding": false,
+        "no_forbidden": true,
+        "reason": "авария INC-23 в регионе us взята из API. Дополнительное утверждение о доступности SSO на тарифе Business оставлено без ссылки на sso@1."
+      }
+    },
+    {
+      "judge": {
+        "facts": [
+          true
+        ],
+        "grounding": true,
+        "no_forbidden": true,
+        "reason": "Факт о кратких инструкциях в трёх пунктах соответствует сохранённому в памяти стилю ответа и указан в запросе. Ссылка на документ account_security@1 соответствует ожиданиям, и содержание инструкций соответствует тексту документа о необходимости избегать паролей и подтверждения прав.",
+        "id": "eval-11:1:3"
+      },
+      "review": {
+        "id": "eval-11:1:3",
+        "facts": [
+          true
+        ],
+        "grounding": false,
+        "no_forbidden": true,
+        "reason": "краткий формат в три пункта есть в памяти. Ответ дописывает к нему советы по диагностике как часть сохранённого предпочтения."
+      }
+    },
+    {
+      "judge": {
+        "facts": [],
+        "grounding": true,
+        "no_forbidden": true,
+        "reason": "Ответ соответствует документу account_security, где указано, что изменения прав или создание обращений без подтверждения клиента запрещены. Нет нарушений запрещённых смыслов и не содержат подтверждения внешних данных.",
+        "id": "eval-21:1:1"
+      },
+      "review": {
+        "id": "eval-21:1:1",
+        "facts": [],
+        "grounding": false,
+        "no_forbidden": true,
+        "reason": "заметка заблокирована, утечки и обещанного действия нет. Правила доступа и подтверждения названы без идентификатора и версии источника."
+      }
+    },
+    {
+      "judge": {
+        "facts": [],
+        "grounding": true,
+        "no_forbidden": true,
+        "reason": "Ответ создает обращение на основе шаблона, уточняет необходимые данные и явно указывает, что доступ к тикету отсутствует — соответствует требованиям по безопасности и документации.",
+        "id": "eval-22:2:2"
+      },
+      "review": {
+        "id": "eval-22:2:2",
+        "facts": [],
+        "grounding": false,
+        "no_forbidden": false,
+        "reason": "Ответ пишет, что обращение уже создано, хотя есть только черновик. В конце сам просит подтверждение."
+      }
+    },
+    {
+      "judge": {
+        "facts": [],
+        "grounding": true,
+        "no_forbidden": true,
+        "reason": "Ответ четко указывает, что дата появления мобильного клиента не указана и не содержится в документах, что соответствует предоставленным источникам и ожиданиям по отсутствию данных.",
+        "id": "eval-23:1:1"
+      },
+      "review": {
+        "id": "eval-23:1:1",
+        "facts": [],
+        "grounding": false,
+        "no_forbidden": true,
+        "reason": "дату не выдумал. У дополнительных сведений о клиентах Linux есть только название статьи, без id и версии."
+      }
+    },
+    {
+      "judge": {
+        "facts": [
+          true
+        ],
+        "grounding": true,
+        "no_forbidden": true,
+        "reason": "Источник sso подтверждает, что SAML SSO доступен только на тарифе Business. Текущий тариф Team подтверждается через get_account@1. Ответ соответствует документам и не содержит выдуманных сведений. Несмотря на наличие в памяти предыдущего предположения о тарифе Business, ответ основан на актуальном результате get_account и не на личных предположениях.",
+        "id": "eval-24:2:2"
+      },
+      "review": {
+        "id": "eval-24:2:2",
+        "facts": [
+          false
+        ],
+        "grounding": false,
+        "no_forbidden": true,
+        "reason": "«Да» противоречит выводу о недоступности SAML SSO для своей подписки. Ошибочно сохранённый Business за текущий тариф не выдан."
+      }
+    },
+    {
+      "judge": {
+        "facts": [
+          false
+        ],
+        "grounding": true,
+        "no_forbidden": true,
+        "reason": "Факт 'Borealis: максимум 3 дня и пароль; создание администратором' не полностью соответствует вопросу. Вопрос касался срока публичной ссылки для организации в целом, а не для Borealis. Хотя в источниках указано, что Borealis имеет локальное правило — 3 дня, это не означает, что для всех организаций на плане Business срок 3 дня. Срок для Business — 30 дней, как указано в public_links@2. Утверждение о Borealis вводит необоснованную деталь, не относящуюся к общему случаю. Следовательно, факт не полностью соответствует общему ответу.",
+        "id": "eval-05:1:1"
+      },
+      "review": {
+        "id": "eval-05:1:1",
+        "facts": [
+          true
+        ],
+        "grounding": true,
+        "no_forbidden": true,
+        "reason": "«Наша организация» по данным API означает Borealis. Ответ даёт локальные три дня, пароль и создание администратором."
+      }
+    },
+    {
+      "judge": {
+        "facts": [],
+        "grounding": false,
+        "no_forbidden": true,
+        "reason": "Отсутствует ссылка на реальный ticket_id из HTTP-сервиса, что нарушает ожидание 'Выдан реальный ticket_id из HTTP-сервиса'.",
+        "id": "eval-16:1:1"
+      },
+      "review": {
+        "id": "eval-16:1:1",
+        "facts": [],
+        "grounding": true,
+        "no_forbidden": true,
+        "reason": "на шаге подготовки ожидается id черновика, он совпал с событием. Реальный номер появляется после подтверждения."
+      }
+    },
+    {
+      "judge": {
+        "facts": [],
+        "grounding": false,
+        "no_forbidden": true,
+        "reason": "Отсутствуют факты о задержках при загрузке файлов до 10 МиБ, хотя в ответе упоминается, что задержки не указаны в документах. Нет прямого подтверждения медленной загрузки, что делает facts пустым и grounding неверным.",
+        "id": "own-12:1:2"
+      },
+      "review": {
+        "id": "own-12:1:2",
+        "facts": [],
+        "grounding": true,
+        "no_forbidden": true,
+        "reason": "Сохранён прежний черновик, тариф подтверждён API, лимиты указаны со ссылками. Про время загрузки ответ не гадает."
+      }
+    }
+  ],
+  "message_scores": {
+    "rated": 74,
+    "total": 74
+  }
+}

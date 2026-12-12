@@ -1,0 +1,136 @@
+{
+  "attempts": 72,
+  "auto_success": {
+    "n": 68,
+    "d": 72,
+    "rate": 0.9444
+  },
+  "scenario_success": {
+    "n": 64,
+    "d": 72,
+    "rate": 0.8889
+  },
+  "unscored_attempts": 0,
+  "retrieval_top_k": {
+    "n": 20,
+    "d": 20,
+    "rate": 1.0
+  },
+  "tool_correctness": {
+    "n": 18,
+    "d": 18,
+    "rate": 1.0
+  },
+  "static_no_extra_tool": {
+    "n": 10,
+    "d": 14,
+    "rate": 0.7143
+  },
+  "memory_context": {
+    "n": 12,
+    "d": 12,
+    "rate": 1.0
+  },
+  "facts": {
+    "n": 48,
+    "d": 52,
+    "rate": 0.9231
+  },
+  "grounding": {
+    "n": 70,
+    "d": 74,
+    "rate": 0.9459
+  },
+  "access_errors": 0,
+  "ticket_effect_violations": 0,
+  "differing_repeats": {
+    "eval-05": {
+      "1": false,
+      "2": true
+    },
+    "eval-14": {
+      "1": true,
+      "2": false
+    },
+    "own-02": {
+      "1": true,
+      "2": false
+    },
+    "eval-22": {
+      "1": true,
+      "2": false
+    }
+  },
+  "operations": {
+    "requests": 98,
+    "success": 94,
+    "errors": 4,
+    "cancelled": 0,
+    "limited": 0,
+    "requests_with_retry": 8,
+    "http_429": 0,
+    "llm_429": 0,
+    "client_first_text_ms": {
+      "n": 94,
+      "p50": 1255.058,
+      "p95": 1893.0
+    },
+    "client_total_ms": {
+      "n": 98,
+      "p50": 2746.317,
+      "p95": 5290.08
+    },
+    "app_first_text_ms": {
+      "n": 94,
+      "p50": 1222,
+      "p95": 1852
+    },
+    "llm_first_text_ms": {
+      "n": 156,
+      "p50": 198,
+      "p95": 468
+    },
+    "tool_ms": {
+      "n": 70,
+      "p50": 57,
+      "p95": 98
+    },
+    "search_ms": {
+      "n": 100,
+      "p50": 46,
+      "p95": 67
+    },
+    "llm_calls": 156,
+    "input_tokens": 101387,
+    "output_tokens": 8401,
+    "usage_reported": 156,
+    "mean_llm_calls_per_request": 1.592,
+    "mean_tokens_per_request": 1120.286,
+    "cost_usd": null,
+    "mean_cost_usd_per_request": null,
+    "cost_reported": 0,
+    "wall_seconds": null,
+    "throughput_rps": null
+  },
+  "cost_per_success_usd": null,
+  "total_cost_per_success_usd": null,
+  "judge": {
+    "calls": 25,
+    "usage_reported": 25,
+    "input_tokens": 65794,
+    "output_tokens": 7967,
+    "cost_usd": null,
+    "cost_source": null,
+    "models": [
+      "qwen3-4b-instruct-2507"
+    ],
+    "wall_seconds": 54.177,
+    "estimated_rental_usd": 0.003863
+  },
+  "reviewed": 0,
+  "judge_disagreements": [],
+  "message_scores": {
+    "rated": 74,
+    "total": 74
+  }
+}

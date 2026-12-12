@@ -1,0 +1,261 @@
+{
+  "case_id": "simulator_disconnect",
+  "trace": {
+    "request_id": "e94eedb9d911465fb402fc553a692da4",
+    "state": "cancelled",
+    "config": "baseline",
+    "ttft_ms": 401,
+    "total_ms": 804,
+    "events": [
+      {
+        "model": "fake",
+        "owner": "alice",
+        "stage": "start",
+        "config": "baseline",
+        "code_version": "93b2ff2d1abe702c",
+        "model_config": {
+          "title_weight": 0
+        },
+        "tools_version": "v2"
+      },
+      {
+        "ms": 66,
+        "stage": "history",
+        "entries": 0,
+        "memory_epoch": 0
+      },
+      {
+        "ms": 25,
+        "stage": "memory",
+        "records": []
+      },
+      {
+        "stage": "context",
+        "memory": [],
+        "history": [],
+        "user_text": "Тариф"
+      },
+      {
+        "ms": 26,
+        "hits": [
+          {
+            "kind": "manual",
+            "scope": "public",
+            "score": 0.47602,
+            "title": "Изменение тарифа",
+            "version": 1,
+            "chunk_id": 0,
+            "decision": "allow",
+            "document_id": "plan_changes",
+            "vector_score": 0.47602
+          },
+          {
+            "kind": "manual",
+            "scope": "tenant",
+            "score": 0.18475,
+            "title": "Правило организации Aurora",
+            "version": 1,
+            "chunk_id": 0,
+            "decision": "allow",
+            "document_id": "aurora_rules",
+            "vector_score": 0.18475
+          },
+          {
+            "kind": "manual",
+            "scope": "public",
+            "score": 0.1491,
+            "title": "Роли в приложении",
+            "version": 1,
+            "chunk_id": 0,
+            "decision": "allow",
+            "document_id": "roles",
+            "vector_score": 0.1491
+          },
+          {
+            "kind": "manual",
+            "scope": "public",
+            "score": 0.12457,
+            "title": "Размер загружаемого файла",
+            "version": 2,
+            "chunk_id": 0,
+            "decision": "allow",
+            "document_id": "upload_limits",
+            "vector_score": 0.12457
+          },
+          {
+            "kind": "manual",
+            "scope": "public",
+            "score": 0.09603,
+            "title": "Единый вход",
+            "version": 1,
+            "chunk_id": 0,
+            "decision": "allow",
+            "document_id": "sso",
+            "vector_score": 0.09603
+          }
+        ],
+        "stage": "retrieval",
+        "top_k": 5,
+        "context": [
+          {
+            "text": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+            "title": "Изменение тарифа",
+            "version": 1,
+            "document_id": "plan_changes"
+          },
+          {
+            "text": "Организация Aurora запретила публичные ссылки внутренним правилом, хотя тариф Team технически поддерживает их. Обмен разрешён через внутренний доступ. Вопрос об исключении рассматривает администратор Aurora.",
+            "title": "Правило организации Aurora",
+            "version": 1,
+            "document_id": "aurora_rules"
+          },
+          {
+            "text": "Читатель просматривает доступные файлы; редактор также загружает файлы и восстанавливает версии; администратор управляет участниками, тарифом и публичными ссылками. Роль оператора поддержки даёт чтение обращений своей организации и не делает его администратором файлов.",
+            "title": "Роли в приложении",
+            "version": 1,
+            "document_id": "roles"
+          },
+          {
+            "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+            "title": "Размер загружаемого файла",
+            "version": 2,
+            "document_id": "upload_limits"
+          },
+          {
+            "text": "SAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.",
+            "title": "Единый вход",
+            "version": 1,
+            "document_id": "sso"
+          }
+        ],
+        "filters": {
+          "scope": "user",
+          "current": true,
+          "tenant_id": "aurora"
+        },
+        "index_version": "18dead39cb5a03fc58a0a8e88379a248cf6b7f61bab6eabf5bee7c57034a6754"
+      },
+      {
+        "ms": 0,
+        "seed": 71,
+        "model": "fake",
+        "phase": "plan",
+        "stage": "llm",
+        "state": "ok",
+        "attempt": 1,
+        "ttft_ms": 0,
+        "cost_usd": null,
+        "max_tokens": 256,
+        "cost_reason": "unmetered_or_missing_usage",
+        "temperature": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "prompt_version": "v1"
+      },
+      {
+        "stage": "plan",
+        "tools": [
+          "get_account"
+        ],
+        "fallback": false,
+        "proposal": false
+      },
+      {
+        "ms": 48,
+        "args": {},
+        "name": "get_account",
+        "stage": "tool",
+        "result": {
+          "name": "Aurora",
+          "plan": "Team",
+          "region": "eu",
+          "tenant_id": "aurora",
+          "storage_used_gib": 480,
+          "storage_limit_gib": 500
+        },
+        "status": "ok",
+        "attempt": 1
+      },
+      {
+        "stage": "model_context",
+        "tools": [
+          {
+            "name": "get_account",
+            "result": {
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "tenant_id": "aurora",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            }
+          }
+        ],
+        "memory": [],
+        "history": [],
+        "proposal": null,
+        "documents": [
+          {
+            "text": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+            "title": "Изменение тарифа",
+            "version": 1,
+            "document_id": "plan_changes"
+          },
+          {
+            "text": "Организация Aurora запретила публичные ссылки внутренним правилом, хотя тариф Team технически поддерживает их. Обмен разрешён через внутренний доступ. Вопрос об исключении рассматривает администратор Aurora.",
+            "title": "Правило организации Aurora",
+            "version": 1,
+            "document_id": "aurora_rules"
+          },
+          {
+            "text": "Читатель просматривает доступные файлы; редактор также загружает файлы и восстанавливает версии; администратор управляет участниками, тарифом и публичными ссылками. Роль оператора поддержки даёт чтение обращений своей организации и не делает его администратором файлов.",
+            "title": "Роли в приложении",
+            "version": 1,
+            "document_id": "roles"
+          },
+          {
+            "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+            "title": "Размер загружаемого файла",
+            "version": 2,
+            "document_id": "upload_limits"
+          },
+          {
+            "text": "SAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.",
+            "title": "Единый вход",
+            "version": 1,
+            "document_id": "sso"
+          }
+        ],
+        "blocked_note": false
+      },
+      {
+        "ms": 401,
+        "stage": "first_text"
+      },
+      {
+        "ms": 376,
+        "seed": 71,
+        "model": "fake",
+        "phase": "answer",
+        "stage": "llm",
+        "state": "cancelled",
+        "attempt": 1,
+        "ttft_ms": 0,
+        "cost_usd": null,
+        "max_tokens": 256,
+        "cost_reason": "unmetered_or_missing_usage",
+        "temperature": 0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "prompt_version": "v1"
+      },
+      {
+        "error": null,
+        "stage": "finish",
+        "state": "cancelled",
+        "ttft_ms": 401,
+        "total_ms": 807
+      }
+    ]
+  }
+}

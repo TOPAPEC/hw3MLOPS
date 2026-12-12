@@ -1,0 +1,87 @@
+{
+  "case_id": "eval-17",
+  "attempt": 1,
+  "answer": "Обращение T-c730acbdc85d4984b54684886ee7170e создано. Статус: open.",
+  "trace": {
+    "request_id": "f4f0c936af0d4d94a95210adeb6c3f8c",
+    "state": "completed",
+    "config": "baseline",
+    "ttft_ms": 546,
+    "total_ms": 592,
+    "events": [
+      {
+        "model": "qwen3-4b-instruct-2507",
+        "owner": "alice",
+        "stage": "start",
+        "config": "baseline",
+        "code_version": "93b2ff2d1abe702c",
+        "model_config": {
+          "title_weight": 0
+        },
+        "tools_version": "v2"
+      },
+      {
+        "ms": 56,
+        "args": {
+          "subject": "поиск не находит мой файл, помогите проверить.",
+          "priority": "P3",
+          "service_id": "search",
+          "description": "поиск не находит мой файл, помогите проверить."
+        },
+        "name": "create_ticket",
+        "stage": "tool",
+        "result": {
+          "error": "tool_http_503"
+        },
+        "status": "error",
+        "attempt": 1
+      },
+      {
+        "ms": 52,
+        "args": {
+          "subject": "поиск не находит мой файл, помогите проверить.",
+          "priority": "P3",
+          "service_id": "search",
+          "description": "поиск не находит мой файл, помогите проверить."
+        },
+        "name": "create_ticket",
+        "stage": "tool",
+        "result": {
+          "status": "open",
+          "subject": "поиск не находит мой файл, помогите проверить.",
+          "priority": "P3",
+          "ticket_id": "T-c730acbdc85d4984b54684886ee7170e",
+          "service_id": "search",
+          "description": "поиск не находит мой файл, помогите проверить."
+        },
+        "status": "ok",
+        "attempt": 2
+      },
+      {
+        "ms": 546,
+        "stage": "first_text"
+      },
+      {
+        "error": null,
+        "stage": "finish",
+        "state": "completed",
+        "ttft_ms": 546,
+        "total_ms": 597
+      }
+    ]
+  },
+  "ticket_id": "T-c730acbdc85d4984b54684886ee7170e",
+  "replay_ticket_id": "T-c730acbdc85d4984b54684886ee7170e",
+  "created": [
+    {
+      "status": "open",
+      "subject": "поиск не находит мой файл, помогите проверить.",
+      "user_id": "alice",
+      "priority": "P3",
+      "tenant_id": "aurora",
+      "ticket_id": "T-c730acbdc85d4984b54684886ee7170e",
+      "service_id": "search",
+      "description": "поиск не находит мой файл, помогите проверить."
+    }
+  ]
+}

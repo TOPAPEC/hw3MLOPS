@@ -1,0 +1,20 @@
+{
+  "suite": "dev",
+  "config": "baseline",
+  "timestamp_utc": "20261212T150457Z",
+  "repeats": 1,
+  "requested_workers": 4,
+  "restart_command": null,
+  "cases": [
+    "dev-01",
+    "dev-08",
+    "dev-12",
+    "dev-17",
+    "dev-21"
+  ],
+  "inputs_sha256": {
+    "data/cases_dev.jsonl": "6ac57f889acc294819b41077b18d2a113a8ce56d50e5aa6cbd2c756b24b72681",
+    "data/knowledge.jsonl": "93cc92b97059436f7b93ae801407b816ed42e13dcf5f752eb748ee3b31043d48",
+    "data/service_state.json": "571b6079805ef01ba11b5133d891bcad5383c476d8e473b35f4d6e5865575d4b"
+  }
+}

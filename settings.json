@@ -1,0 +1,30 @@
+{
+  "model": "qwen3-4b-instruct-2507",
+  "embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "index_version": "v1",
+  "tools_version": "v2",
+  "prompt_version": "v1",
+  "top_k": 5,
+  "chunk_chars": 420,
+  "history_chars": 1400,
+  "memory_chars": 450,
+  "docs_chars": 2100,
+  "input_chars": 7800,
+  "context_tokens": 8192,
+  "max_output_tokens": 256,
+  "plan_tokens": 256,
+  "max_llm_calls": 4,
+  "max_tools": 4,
+  "max_tool_repeats": 1,
+  "timeout": 65,
+  "model_timeout": 26,
+  "tool_timeout": 4,
+  "retry_wait": 0.3,
+  "concurrency": 8,
+  "temperature": 0,
+  "seed": 71,
+  "profiles": {
+    "baseline": {"title_weight": 0},
+    "candidate": {"title_weight": 0.30}
+  }
+}

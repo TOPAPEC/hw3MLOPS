@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Трассы NimbusDesk</title>
+<style>
+body {font:16px system-ui;background:#f2f5f8;color:#182a36;max-width:980px;margin:40px auto;padding:0 18px}
+form {display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+label {display:grid;gap:5px}
+input,button {border:1px solid #8195a3;border-radius:4px;padding:8px;font:inherit}
+button {cursor:pointer;background:#e1edf4}
+pre {background:#fff;border:1px solid #b9c9d4;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<h1>Трассы NimbusDesk</h1>
+<form id="form">
+<label>Ключ стенда<input id="key" type="password" required></label>
+<label>Пространство<input id="space" value="live" required></label>
+<label>ID запроса<input id="id"></label>
+<button>Показать</button>
+</form>
+<ul id="items"></ul>
+<pre id="result" aria-live="polite"></pre>
+<script>
+const $ = id => document.getElementById(id);
+async function show() {
+    const id = $("id").value.trim();
+    $("items").replaceChildren();
+    $("result").textContent = "";
+    try {
+        const path = id ? "/trace/" + encodeURIComponent(id) : "/traces";
+        const r = await fetch(path, {headers: {"X-Admin-Key": $("key").value, "X-Space": $("space").value}});
+        const d = await r.json();
+        if (!id && r.ok) {
+            for (const row of d) {
+                const li = document.createElement("li");
+                const b = document.createElement("button");
+                b.textContent = [row.request_id, row.config, row.state, row.total_ms + " мс"].join(" · ");
+                b.onclick = () => { $("id").value = row.request_id; show(); };
+                li.append(b);
+                $("items").append(li);
+            }
+        } else $("result").textContent = JSON.stringify(d, null, 2);
+    } catch (e) {
+        $("result").textContent = e.message;
+    }
+}
+$("form").onsubmit = e => { e.preventDefault(); show(); };
+</script>
+</body>
+</html>

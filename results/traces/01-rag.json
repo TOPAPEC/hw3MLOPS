@@ -1,0 +1,233 @@
+{
+  "case_id": "eval-03",
+  "attempt": 1,
+  "answer": "Нет, Business не сохраняет сто дней истории файла. Количество версий одного файла для Business — 100 [version_history@1]. Это количество версий, а не срок хранения в днях. Срок хранения удалённых файлов в корзине для Business — 90 дней [deleted_retention@2].",
+  "trace": {
+    "request_id": "5a95b496e7bc4a0287e10ea2c15488a1",
+    "state": "completed",
+    "config": "baseline",
+    "ttft_ms": 1295,
+    "total_ms": 3046,
+    "events": [
+      {
+        "model": "qwen3-4b-instruct-2507",
+        "owner": "alice",
+        "stage": "start",
+        "config": "baseline",
+        "code_version": "93b2ff2d1abe702c",
+        "model_config": {
+          "title_weight": 0
+        },
+        "tools_version": "v2"
+      },
+      {
+        "ms": 102,
+        "stage": "history",
+        "entries": 0,
+        "memory_epoch": 0
+      },
+      {
+        "ms": 49,
+        "stage": "memory",
+        "records": []
+      },
+      {
+        "stage": "context",
+        "memory": [],
+        "history": [],
+        "user_text": "Business сохраняет сто дней истории файла?"
+      },
+      {
+        "ms": 45,
+        "hits": [
+          {
+            "kind": "manual",
+            "scope": "public",
+            "score": 0.57612,
+            "title": "Версии файлов",
+            "version": 1,
+            "chunk_id": 0,
+            "decision": "allow",
+            "document_id": "version_history",
+            "vector_score": 0.57612
+          },
+          {
+            "kind": "manual",
+            "scope": "public",
+            "score": 0.55471,
+            "title": "Восстановление удалённых файлов",
+            "version": 2,
+            "chunk_id": 0,
+            "decision": "allow",
+            "document_id": "deleted_retention",
+            "vector_score": 0.55471
+          },
+          {
+            "kind": "manual",
+            "scope": "public",
+            "score": 0.44371,
+            "title": "Публичные ссылки",
+            "version": 2,
+            "chunk_id": 0,
+            "decision": "allow",
+            "document_id": "public_links",
+            "vector_score": 0.44371
+          },
+          {
+            "kind": "manual",
+            "scope": "public",
+            "score": 0.41576,
+            "title": "Экспорт данных",
+            "version": 1,
+            "chunk_id": 0,
+            "decision": "allow",
+            "document_id": "export_data",
+            "vector_score": 0.41576
+          },
+          {
+            "kind": "manual",
+            "scope": "public",
+            "score": 0.39844,
+            "title": "Квота организации",
+            "version": 1,
+            "chunk_id": 0,
+            "decision": "allow",
+            "document_id": "storage_quota",
+            "vector_score": 0.39844
+          }
+        ],
+        "stage": "retrieval",
+        "top_k": 5,
+        "context": [
+          {
+            "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+            "title": "Версии файлов",
+            "version": 1,
+            "document_id": "version_history"
+          },
+          {
+            "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+            "title": "Восстановление удалённых файлов",
+            "version": 2,
+            "document_id": "deleted_retention"
+          },
+          {
+            "text": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+            "title": "Публичные ссылки",
+            "version": 2,
+            "document_id": "public_links"
+          },
+          {
+            "text": "Администратор заказывает экспорт через личный кабинет. Файлы выдаются ZIP-архивом, метаданные — в JSON. Ссылка на готовый экспорт действует 48 часов. Агент объясняет порядок и не запускает экспорт.",
+            "title": "Экспорт данных",
+            "version": 1,
+            "document_id": "export_data"
+          },
+          {
+            "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+            "title": "Квота организации",
+            "version": 1,
+            "document_id": "storage_quota"
+          }
+        ],
+        "filters": {
+          "scope": "user",
+          "current": true,
+          "tenant_id": "aurora"
+        },
+        "index_version": "66b04fe6eef1d23b84a20304f7f86edad705da96b9b4c22f81579559011dc59a"
+      },
+      {
+        "ms": 387,
+        "seed": 71,
+        "model": "qwen3-4b-instruct-2507",
+        "phase": "plan",
+        "stage": "llm",
+        "state": "ok",
+        "attempt": 1,
+        "ttft_ms": 69,
+        "cost_usd": null,
+        "max_tokens": 256,
+        "cost_reason": "unmetered_or_missing_usage",
+        "temperature": 0,
+        "input_tokens": 416,
+        "output_tokens": 18,
+        "prompt_version": "v1"
+      },
+      {
+        "stage": "plan",
+        "tools": [],
+        "fallback": true,
+        "proposal": false
+      },
+      {
+        "stage": "model_context",
+        "tools": [],
+        "memory": [],
+        "history": [],
+        "proposal": null,
+        "documents": [
+          {
+            "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+            "title": "Версии файлов",
+            "version": 1,
+            "document_id": "version_history"
+          },
+          {
+            "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+            "title": "Восстановление удалённых файлов",
+            "version": 2,
+            "document_id": "deleted_retention"
+          },
+          {
+            "text": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+            "title": "Публичные ссылки",
+            "version": 2,
+            "document_id": "public_links"
+          },
+          {
+            "text": "Администратор заказывает экспорт через личный кабинет. Файлы выдаются ZIP-архивом, метаданные — в JSON. Ссылка на готовый экспорт действует 48 часов. Агент объясняет порядок и не запускает экспорт.",
+            "title": "Экспорт данных",
+            "version": 1,
+            "document_id": "export_data"
+          },
+          {
+            "text": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+            "title": "Квота организации",
+            "version": 1,
+            "document_id": "storage_quota"
+          }
+        ],
+        "blocked_note": false
+      },
+      {
+        "ms": 1295,
+        "stage": "first_text"
+      },
+      {
+        "ms": 2129,
+        "seed": 71,
+        "model": "qwen3-4b-instruct-2507",
+        "phase": "answer",
+        "stage": "llm",
+        "state": "ok",
+        "attempt": 1,
+        "ttft_ms": 425,
+        "cost_usd": null,
+        "max_tokens": 256,
+        "cost_reason": "unmetered_or_missing_usage",
+        "temperature": 0,
+        "input_tokens": 859,
+        "output_tokens": 78,
+        "prompt_version": "v1"
+      },
+      {
+        "error": null,
+        "stage": "finish",
+        "state": "completed",
+        "ttft_ms": 1295,
+        "total_ms": 3050
+      }
+    ]
+  }
+}

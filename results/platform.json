@@ -1,0 +1,92 @@
+{
+  "provider": "Vast.ai",
+  "rental_usd_per_hour": 0.2567074074,
+  "nvidia_smi": "NVIDIA GeForce RTX 3090, 580.126.09, 24576 MiB",
+  "system": "Ubuntu 24.04.1 LTS",
+  "python": "3.12.3",
+  "packages": {
+    "fastapi": "0.116.1",
+    "uvicorn": "0.35.0",
+    "httpx": "0.28.1",
+    "psycopg": "3.2.9",
+    "fastembed": "0.7.3"
+  },
+  "postgres": "16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)",
+  "pgvector": "0.6.0",
+  "gguf_repo": "ggml-org/Qwen3-4B-Instruct-2507-Q8_0-GGUF",
+  "gguf_revision": "e6f794d44f9395d0184a966c27b5ae99ea356fcb",
+  "gguf_sha256": "ae916ede1c010a26955ee8ae2e908bf8815a3f135ec860439ab924701c69d5f1",
+  "llama_image": "ghcr.io/ggml-org/llama.cpp:server-cuda12-b13209",
+  "llama_version": "version: 1.1.1-dev (build 13209, commit a48159cd9)",
+  "llama_info": {
+    "models": [
+      {
+        "name": "qwen3-4b-instruct-2507",
+        "model": "qwen3-4b-instruct-2507",
+        "modified_at": "",
+        "size": "",
+        "digest": "",
+        "type": "model",
+        "description": "",
+        "tags": [
+          ""
+        ],
+        "capabilities": [
+          "completion"
+        ],
+        "parameters": "",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "",
+          "families": [
+            ""
+          ],
+          "parameter_size": "",
+          "quantization_level": ""
+        }
+      }
+    ],
+    "object": "list",
+    "data": [
+      {
+        "id": "qwen3-4b-instruct-2507",
+        "aliases": [
+          "qwen3-4b-instruct-2507"
+        ],
+        "tags": [],
+        "object": "model",
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        },
+        "created": 1797087847,
+        "owned_by": "llamacpp",
+        "meta": {
+          "vocab_type": 2,
+          "n_vocab": 151936,
+          "n_ctx": 8192,
+          "n_ctx_train": 262144,
+          "n_embd": 2560,
+          "n_params": 4022468096,
+          "size": 4274448384,
+          "ftype": "Q8_0"
+        }
+      }
+    ]
+  },
+  "app_health": {
+    "ok": true,
+    "postgres": true,
+    "vector": true,
+    "domain": true,
+    "llm": true
+  },
+  "domain_health": {
+    "status": "ok"
+  }
+}

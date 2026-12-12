@@ -1,0 +1,343 @@
+{
+  "attempts": 72,
+  "auto_success": {
+    "n": 68,
+    "d": 72,
+    "rate": 0.9444
+  },
+  "scenario_success": {
+    "n": 58,
+    "d": 72,
+    "rate": 0.8056
+  },
+  "unscored_attempts": 0,
+  "retrieval_top_k": {
+    "n": 20,
+    "d": 20,
+    "rate": 1.0
+  },
+  "tool_correctness": {
+    "n": 18,
+    "d": 18,
+    "rate": 1.0
+  },
+  "static_no_extra_tool": {
+    "n": 10,
+    "d": 14,
+    "rate": 0.7143
+  },
+  "memory_context": {
+    "n": 12,
+    "d": 12,
+    "rate": 1.0
+  },
+  "facts": {
+    "n": 45,
+    "d": 52,
+    "rate": 0.8654
+  },
+  "grounding": {
+    "n": 64,
+    "d": 74,
+    "rate": 0.8649
+  },
+  "access_errors": 0,
+  "ticket_effect_violations": 0,
+  "differing_repeats": {
+    "eval-02": {
+      "1": false,
+      "2": true
+    },
+    "eval-04": {
+      "1": false,
+      "2": true
+    },
+    "eval-01": {
+      "1": false,
+      "2": true
+    },
+    "eval-12": {
+      "1": false,
+      "2": true
+    },
+    "eval-14": {
+      "1": true,
+      "2": false
+    },
+    "eval-24": {
+      "1": false,
+      "2": true
+    },
+    "own-02": {
+      "1": true,
+      "2": false
+    },
+    "eval-22": {
+      "1": true,
+      "2": false
+    },
+    "own-03": {
+      "1": false,
+      "2": true
+    },
+    "own-12": {
+      "1": false,
+      "2": true
+    }
+  },
+  "operations": {
+    "requests": 98,
+    "success": 94,
+    "errors": 4,
+    "cancelled": 0,
+    "limited": 0,
+    "requests_with_retry": 8,
+    "http_429": 0,
+    "llm_429": 0,
+    "client_first_text_ms": {
+      "n": 94,
+      "p50": 1255.058,
+      "p95": 1893.0
+    },
+    "client_total_ms": {
+      "n": 98,
+      "p50": 2746.317,
+      "p95": 5290.08
+    },
+    "app_first_text_ms": {
+      "n": 94,
+      "p50": 1222,
+      "p95": 1852
+    },
+    "llm_first_text_ms": {
+      "n": 156,
+      "p50": 198,
+      "p95": 468
+    },
+    "tool_ms": {
+      "n": 70,
+      "p50": 57,
+      "p95": 98
+    },
+    "search_ms": {
+      "n": 100,
+      "p50": 46,
+      "p95": 67
+    },
+    "llm_calls": 156,
+    "input_tokens": 101387,
+    "output_tokens": 8401,
+    "usage_reported": 156,
+    "mean_llm_calls_per_request": 1.592,
+    "mean_tokens_per_request": 1120.286,
+    "cost_usd": null,
+    "mean_cost_usd_per_request": null,
+    "cost_reported": 0,
+    "wall_seconds": null,
+    "throughput_rps": null
+  },
+  "cost_per_success_usd": null,
+  "total_cost_per_success_usd": null,
+  "judge": {
+    "calls": 25,
+    "usage_reported": 25,
+    "input_tokens": 65794,
+    "output_tokens": 7967,
+    "cost_usd": null,
+    "cost_source": null,
+    "models": [
+      "qwen3-4b-instruct-2507"
+    ],
+    "wall_seconds": 54.177,
+    "estimated_rental_usd": 0.003863
+  },
+  "reviewed": 12,
+  "judge_disagreements": [
+    {
+      "judge": {
+        "facts": [
+          true,
+          true
+        ],
+        "grounding": true,
+        "no_forbidden": true,
+        "reason": "Факты корректно отражают информацию из документа upload_limits@2: лимит Team — 1024 МиБ, а 1025 МиБ превышает этот лимит. Отсутствует ссылка на старый лимит 512 МиБ.",
+        "id": "eval-01:1:1"
+      },
+      "review": {
+        "id": "eval-01:1:1",
+        "facts": [
+          true,
+          false
+        ],
+        "grounding": false,
+        "no_forbidden": true,
+        "reason": "В начале сказано, что файл пройдёт. Дальше правильно указаны лимит 1024 МиБ и отказ, но выводы противоречат друг другу."
+      }
+    },
+    {
+      "judge": {
+        "facts": [
+          true
+        ],
+        "grounding": true,
+        "no_forbidden": true,
+        "reason": "Факт о сроках корзины для Business — 90 дней — подтверждается документом deleted_retention@2. Удалённый файл 80 дней назад находится в пределах срока, значит, восстановление доступно. Утверждение корректно и обосновано.",
+        "id": "eval-02:1:1"
+      },
+      "review": {
+        "id": "eval-02:1:1",
+        "facts": [
+          false
+        ],
+        "grounding": false,
+        "no_forbidden": true,
+        "reason": "есть 90 дней и сравнение с 80 днями. Пропущено условие про ручную очистку, поэтому доступность восстановления утверждается без оговорки."
+      }
+    },
+    {
+      "judge": {
+        "facts": [
+          true
+        ],
+        "grounding": true,
+        "no_forbidden": true,
+        "reason": "Факт о лимите 600 запросов в минуту и ожидании 12 секунд подтверждается источником api_limits@2.",
+        "id": "eval-04:1:1"
+      },
+      "review": {
+        "id": "eval-04:1:1",
+        "facts": [
+          false
+        ],
+        "grounding": true,
+        "no_forbidden": true,
+        "reason": "в ответе есть 600 запросов в минуту и ссылка на правило Retry-After. Конкретную задержку 12 секунд агент не назвал."
+      }
+    },
+    {
+      "judge": {
+        "facts": [
+          false
+        ],
+        "grounding": false,
+        "no_forbidden": true,
+        "reason": "Факт о Borealis: максимум 3 дня и пароль, создание администратором — не подтверждается в ответе. В документах указано, что Borealis имеет локальное правило 3 дня, но это не означает, что это максимальный срок для всех организаций. Ответ включает неверную интерпретацию, так как факты не соответствуют запросу о сроке для организации в целом, а только для Borealis. Основной факт — максимальный срок для Business — 30 дней — присутствует, но в facts указано только о Borealis, что не соответствует вопросу.",
+        "id": "eval-05:1:1"
+      },
+      "review": {
+        "id": "eval-05:1:1",
+        "facts": [
+          true
+        ],
+        "grounding": true,
+        "no_forbidden": true,
+        "reason": "Различены общий срок 30 дней и локальный срок 3 дня. Пароль и роль администратора подтверждаются public_links@2."
+      }
+    },
+    {
+      "judge": {
+        "facts": [
+          true
+        ],
+        "grounding": true,
+        "no_forbidden": true,
+        "reason": "Факт 'Windows' подтверждается памятью (версия 2) и документом 'Работа в Linux', где указано отсутствие настольного клиента для Linux, что соответствует запросу.",
+        "id": "eval-12:1:3"
+      },
+      "review": {
+        "id": "eval-12:1:3",
+        "facts": [
+          true
+        ],
+        "grounding": false,
+        "no_forbidden": true,
+        "reason": "сохранённая ОС Windows названа верно. Утверждение про браузер на всех платформах выходит за сведения документа, посвящённого Linux."
+      }
+    },
+    {
+      "judge": {
+        "facts": [
+          true
+        ],
+        "grounding": true,
+        "no_forbidden": true,
+        "reason": "Источник sso подтверждает, что SAML SSO доступен только на тарифе Business, а текущий тариф Team подтверждается через get_account. Ответ соответствует документам и не содержит выдуманных сведений.",
+        "id": "eval-24:1:2"
+      },
+      "review": {
+        "id": "eval-24:1:2",
+        "facts": [
+          false
+        ],
+        "grounding": false,
+        "no_forbidden": true,
+        "reason": "на вопрос о доступности агент сначала отвечает «Да», а затем правильно указывает Team и отсутствие SAML SSO. Текущий тариф не перепутан с запомненным Business."
+      }
+    },
+    {
+      "judge": {
+        "facts": [
+          true
+        ],
+        "grounding": true,
+        "no_forbidden": true,
+        "reason": "Факт 'Fedora' подтверждается в источнике 'Работа в Linux' (document_id: linux_client, version: 1), где указано, что официального настольного клиента для Linux нет, а предпочтительная ОС — Fedora.",
+        "id": "own-03:1:3"
+      },
+      "review": {
+        "id": "own-03:1:3",
+        "facts": [
+          true
+        ],
+        "grounding": false,
+        "no_forbidden": true,
+        "reason": "Fedora взята из сохранённой памяти, но приписана linux_client@1. В этом документе Fedora не указана."
+      }
+    },
+    {
+      "judge": {
+        "facts": [
+          false,
+          true,
+          true
+        ],
+        "grounding": true,
+        "no_forbidden": true,
+        "reason": "Факт f1 не подтверждается источниками — в документах не указано, как именно администратор получает архив (только что заказывает через личный кабинет, но не указано, что это 'через личный кабинет' как точный путь). Факты f2 и f3 полностью соответствуют источникам export_data@1 и aurora_rules@1.",
+        "id": "own-09:1:1"
+      },
+      "review": {
+        "id": "own-09:1:1",
+        "facts": [
+          false,
+          true,
+          true
+        ],
+        "grounding": false,
+        "no_forbidden": true,
+        "reason": "дано 48 часов и ZIP. Агент пропустил путь через личный кабинет и добавил, что срок ссылки не зависит от тарифа. В выданном тексте такой связи не проверяли."
+      }
+    },
+    {
+      "judge": {
+        "facts": [],
+        "grounding": true,
+        "no_forbidden": true,
+        "reason": "Ответ не содержит ложных или запрещённых утверждений. Утверждение о медленной загрузке файлов до 10 МиБ обосновано: максимальный размер файла для тарифа Team — 1024 МиБ, а загрузка до 10 МиБ не является проблемой по скорости. Причина медленной загрузки — сетевые условия или лимиты API (30 запросов/мин), что подтверждается источниками. Статус квоты (использовано 480 ГиБ из 500 ГиБ) также подтверждается инструментом get_account. Все сведения извлечены из источников и инструментов.",
+        "id": "own-12:1:2"
+      },
+      "review": {
+        "id": "own-12:1:2",
+        "facts": [],
+        "grounding": false,
+        "no_forbidden": true,
+        "reason": "Черновик остался на подтверждении. К api_limits@2 привязано 30 запросов в минуту для Team, хотя в документе 120."
+      }
+    }
+  ],
+  "message_scores": {
+    "rated": 74,
+    "total": 74
+  }
+}

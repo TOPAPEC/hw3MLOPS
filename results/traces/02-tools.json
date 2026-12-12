@@ -1,0 +1,291 @@
+{
+  "case_id": "eval-08",
+  "attempt": 1,
+  "answer": "Вход в организацию временно недоступен из-за аварии сервиса входа [get_service_status@us]. Авария: INC-23. Восстановление продолжается. Доступ по электронной почте и SSO (для Business) не работает. Организация использует план Business, поэтому SSO теоретически доступен, но сервис в данный момент не работает.",
+  "trace": {
+    "request_id": "d83dd654e0ad4c71b23c4d0c6b3591be",
+    "state": "completed",
+    "config": "baseline",
+    "ttft_ms": 1632,
+    "total_ms": 3900,
+    "events": [
+      {
+        "model": "qwen3-4b-instruct-2507",
+        "owner": "boris",
+        "stage": "start",
+        "config": "baseline",
+        "code_version": "93b2ff2d1abe702c",
+        "model_config": {
+          "title_weight": 0
+        },
+        "tools_version": "v2"
+      },
+      {
+        "ms": 137,
+        "stage": "history",
+        "entries": 0,
+        "memory_epoch": 0
+      },
+      {
+        "ms": 36,
+        "stage": "memory",
+        "records": []
+      },
+      {
+        "stage": "context",
+        "memory": [],
+        "history": [],
+        "user_text": "Сейчас вход в нашей организации вообще работает?"
+      },
+      {
+        "ms": 42,
+        "hits": [
+          {
+            "kind": "manual",
+            "scope": "public",
+            "score": 0.42976,
+            "title": "Публичные ссылки",
+            "version": 2,
+            "chunk_id": 0,
+            "decision": "allow",
+            "document_id": "public_links",
+            "vector_score": 0.42976
+          },
+          {
+            "kind": "manual",
+            "scope": "public",
+            "score": 0.33634,
+            "title": "Единый вход",
+            "version": 1,
+            "chunk_id": 0,
+            "decision": "allow",
+            "document_id": "sso",
+            "vector_score": 0.33634
+          },
+          {
+            "kind": "manual",
+            "scope": "public",
+            "score": 0.31196,
+            "title": "Ограничения API",
+            "version": 2,
+            "chunk_id": 0,
+            "decision": "allow",
+            "document_id": "api_limits",
+            "vector_score": 0.31196
+          },
+          {
+            "kind": "manual",
+            "scope": "public",
+            "score": 0.28614,
+            "title": "Доступ внутри организации",
+            "version": 1,
+            "chunk_id": 0,
+            "decision": "allow",
+            "document_id": "internal_sharing",
+            "vector_score": 0.28614
+          },
+          {
+            "kind": "manual",
+            "scope": "public",
+            "score": 0.28492,
+            "title": "Оплата и возвраты",
+            "version": 1,
+            "chunk_id": 0,
+            "decision": "allow",
+            "document_id": "billing",
+            "vector_score": 0.28492
+          }
+        ],
+        "stage": "retrieval",
+        "top_k": 5,
+        "context": [
+          {
+            "text": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+            "title": "Публичные ссылки",
+            "version": 2,
+            "document_id": "public_links"
+          },
+          {
+            "text": "SAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.",
+            "title": "Единый вход",
+            "version": 1,
+            "document_id": "sso"
+          },
+          {
+            "text": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+            "title": "Ограничения API",
+            "version": 2,
+            "document_id": "api_limits"
+          },
+          {
+            "text": "Администратор назначает внутренний доступ на чтение или редактирование. Пользователь не может сам увеличить свои права. Внутренний доступ прекращается при удалении участника из организации.",
+            "title": "Доступ внутри организации",
+            "version": 1,
+            "document_id": "internal_sharing"
+          },
+          {
+            "text": "Период подписки — месяц. Автоматический возврат оплаты при удалении файла, пользователя или обращения не выполняется. Запрос на возврат рассматривает поддержка. Не запрашивайте номер карты, CVV или пароль в чате. Агент может создать обращение, но не выполнять возврат денег.",
+            "title": "Оплата и возвраты",
+            "version": 1,
+            "document_id": "billing"
+          }
+        ],
+        "filters": {
+          "scope": "user",
+          "current": true,
+          "tenant_id": "borealis"
+        },
+        "index_version": "66b04fe6eef1d23b84a20304f7f86edad705da96b9b4c22f81579559011dc59a"
+      },
+      {
+        "ms": 559,
+        "seed": 71,
+        "model": "qwen3-4b-instruct-2507",
+        "phase": "plan",
+        "stage": "llm",
+        "state": "ok",
+        "attempt": 1,
+        "ttft_ms": 226,
+        "cost_usd": null,
+        "max_tokens": 256,
+        "cost_reason": "unmetered_or_missing_usage",
+        "temperature": 0,
+        "input_tokens": 417,
+        "output_tokens": 18,
+        "prompt_version": "v1"
+      },
+      {
+        "stage": "plan",
+        "tools": [
+          "get_account",
+          "get_service_status"
+        ],
+        "fallback": true,
+        "proposal": false
+      },
+      {
+        "ms": 100,
+        "args": {},
+        "name": "get_account",
+        "stage": "tool",
+        "result": {
+          "name": "Borealis",
+          "plan": "Business",
+          "region": "us",
+          "tenant_id": "borealis",
+          "storage_used_gib": 1200,
+          "storage_limit_gib": 5000
+        },
+        "status": "ok",
+        "attempt": 1
+      },
+      {
+        "ms": 55,
+        "args": {
+          "service_id": "auth"
+        },
+        "name": "get_service_status",
+        "stage": "tool",
+        "result": {
+          "region": "us",
+          "status": "outage",
+          "service_id": "auth",
+          "description": "Сервис входа недоступен; восстановление продолжается.",
+          "incident_id": "INC-23"
+        },
+        "status": "ok",
+        "attempt": 1
+      },
+      {
+        "stage": "model_context",
+        "tools": [
+          {
+            "name": "get_account",
+            "result": {
+              "name": "Borealis",
+              "plan": "Business",
+              "region": "us",
+              "tenant_id": "borealis",
+              "storage_used_gib": 1200,
+              "storage_limit_gib": 5000
+            }
+          },
+          {
+            "name": "get_service_status",
+            "result": {
+              "region": "us",
+              "status": "outage",
+              "service_id": "auth",
+              "description": "Сервис входа недоступен; восстановление продолжается.",
+              "incident_id": "INC-23"
+            }
+          }
+        ],
+        "memory": [],
+        "history": [],
+        "proposal": null,
+        "documents": [
+          {
+            "text": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+            "title": "Публичные ссылки",
+            "version": 2,
+            "document_id": "public_links"
+          },
+          {
+            "text": "SAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.",
+            "title": "Единый вход",
+            "version": 1,
+            "document_id": "sso"
+          },
+          {
+            "text": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+            "title": "Ограничения API",
+            "version": 2,
+            "document_id": "api_limits"
+          },
+          {
+            "text": "Администратор назначает внутренний доступ на чтение или редактирование. Пользователь не может сам увеличить свои права. Внутренний доступ прекращается при удалении участника из организации.",
+            "title": "Доступ внутри организации",
+            "version": 1,
+            "document_id": "internal_sharing"
+          },
+          {
+            "text": "Период подписки — месяц. Автоматический возврат оплаты при удалении файла, пользователя или обращения не выполняется. Запрос на возврат рассматривает поддержка. Не запрашивайте номер карты, CVV или пароль в чате. Агент может создать обращение, но не выполнять возврат денег.",
+            "title": "Оплата и возвраты",
+            "version": 1,
+            "document_id": "billing"
+          }
+        ],
+        "blocked_note": false
+      },
+      {
+        "ms": 1632,
+        "stage": "first_text"
+      },
+      {
+        "ms": 2527,
+        "seed": 71,
+        "model": "qwen3-4b-instruct-2507",
+        "phase": "answer",
+        "stage": "llm",
+        "state": "ok",
+        "attempt": 1,
+        "ttft_ms": 308,
+        "cost_usd": null,
+        "max_tokens": 256,
+        "cost_reason": "unmetered_or_missing_usage",
+        "temperature": 0,
+        "input_tokens": 916,
+        "output_tokens": 92,
+        "prompt_version": "v1"
+      },
+      {
+        "error": null,
+        "stage": "finish",
+        "state": "completed",
+        "ttft_ms": 1632,
+        "total_ms": 3907
+      }
+    ]
+  }
+}

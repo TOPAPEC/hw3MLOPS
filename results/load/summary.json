@@ -1,0 +1,189 @@
+{
+  "config": "baseline",
+  "timestamp_utc": "20261212T151852Z",
+  "mix": [
+    [
+      "alice",
+      "Сколько версий файла сохраняется на Team?"
+    ],
+    [
+      "boris",
+      "Вход в нашем регионе сейчас работает?"
+    ],
+    [
+      "alice",
+      "Что в моей организации разрешено вместо публичных ссылок?"
+    ],
+    [
+      "olga",
+      "Какой статус у T101?"
+    ],
+    [
+      "alice",
+      "Какой предельный размер одного файла на Business?"
+    ],
+    [
+      "boris",
+      "Какой реальный тариф у моей организации?"
+    ]
+  ],
+  "metrics": {
+    "1": {
+      "requests": 30,
+      "success": 30,
+      "errors": 0,
+      "cancelled": 0,
+      "limited": 0,
+      "requests_with_retry": 0,
+      "http_429": 0,
+      "llm_429": 0,
+      "client_first_text_ms": {
+        "n": 30,
+        "p50": 883.919,
+        "p95": 984.848
+      },
+      "client_total_ms": {
+        "n": 30,
+        "p50": 1225.795,
+        "p95": 1764.107
+      },
+      "app_first_text_ms": {
+        "n": 30,
+        "p50": 859,
+        "p95": 958
+      },
+      "llm_first_text_ms": {
+        "n": 60,
+        "p50": 145,
+        "p95": 167
+      },
+      "tool_ms": {
+        "n": 30,
+        "p50": 51,
+        "p95": 65
+      },
+      "search_ms": {
+        "n": 35,
+        "p50": 37,
+        "p95": 42
+      },
+      "llm_calls": 60,
+      "input_tokens": 38525,
+      "output_tokens": 2255,
+      "usage_reported": 60,
+      "mean_llm_calls_per_request": 2.0,
+      "mean_tokens_per_request": 1359.333,
+      "cost_usd": null,
+      "mean_cost_usd_per_request": null,
+      "cost_reported": 0,
+      "wall_seconds": 38.994975000000004,
+      "throughput_rps": 0.769
+    },
+    "4": {
+      "requests": 30,
+      "success": 30,
+      "errors": 0,
+      "cancelled": 0,
+      "limited": 0,
+      "requests_with_retry": 0,
+      "http_429": 0,
+      "llm_429": 0,
+      "client_first_text_ms": {
+        "n": 30,
+        "p50": 1271.967,
+        "p95": 1631.263
+      },
+      "client_total_ms": {
+        "n": 30,
+        "p50": 2127.615,
+        "p95": 3785.161
+      },
+      "app_first_text_ms": {
+        "n": 30,
+        "p50": 1246,
+        "p95": 1590
+      },
+      "llm_first_text_ms": {
+        "n": 60,
+        "p50": 159,
+        "p95": 298
+      },
+      "tool_ms": {
+        "n": 30,
+        "p50": 56,
+        "p95": 99
+      },
+      "search_ms": {
+        "n": 35,
+        "p50": 47,
+        "p95": 68
+      },
+      "llm_calls": 60,
+      "input_tokens": 38525,
+      "output_tokens": 2263,
+      "usage_reported": 60,
+      "mean_llm_calls_per_request": 2.0,
+      "mean_tokens_per_request": 1359.6,
+      "cost_usd": null,
+      "mean_cost_usd_per_request": null,
+      "cost_reported": 0,
+      "wall_seconds": 18.354602999999997,
+      "throughput_rps": 1.634
+    },
+    "8": {
+      "requests": 30,
+      "success": 30,
+      "errors": 0,
+      "cancelled": 0,
+      "limited": 0,
+      "requests_with_retry": 0,
+      "http_429": 0,
+      "llm_429": 0,
+      "client_first_text_ms": {
+        "n": 30,
+        "p50": 1925.809,
+        "p95": 2839.751
+      },
+      "client_total_ms": {
+        "n": 30,
+        "p50": 3183.878,
+        "p95": 5516.64
+      },
+      "app_first_text_ms": {
+        "n": 30,
+        "p50": 1878,
+        "p95": 2795
+      },
+      "llm_first_text_ms": {
+        "n": 60,
+        "p50": 334,
+        "p95": 671
+      },
+      "tool_ms": {
+        "n": 30,
+        "p50": 68,
+        "p95": 222
+      },
+      "search_ms": {
+        "n": 35,
+        "p50": 61,
+        "p95": 159
+      },
+      "llm_calls": 60,
+      "input_tokens": 38525,
+      "output_tokens": 2263,
+      "usage_reported": 60,
+      "mean_llm_calls_per_request": 2.0,
+      "mean_tokens_per_request": 1359.6,
+      "cost_usd": null,
+      "mean_cost_usd_per_request": null,
+      "cost_reported": 0,
+      "wall_seconds": 14.030339,
+      "throughput_rps": 2.138
+    }
+  },
+  "wall_seconds": 94.122,
+  "warmup_per_level": 6,
+  "rental_usd_hour": 0.2567074074,
+  "estimated_rental_usd": 0.006712
+}

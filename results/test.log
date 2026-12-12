@@ -1,0 +1,16 @@
+test_controlled_faults (test_agent.AgentTest.test_controlled_faults) ... ok
+test_disconnect_and_parallel_dialogs (test_agent.AgentTest.test_disconnect_and_parallel_dialogs) ... ok
+test_imports_stopped_before_model (test_agent.AgentTest.test_imports_stopped_before_model) ... ok
+test_memory_lifecycle_and_access (test_agent.AgentTest.test_memory_lifecycle_and_access) ... ok
+test_removed_fact_out_of_same_dialog_context (test_agent.AgentTest.test_removed_fact_out_of_same_dialog_context) ... ok
+test_retry_and_real_ttft (test_agent.AgentTest.test_retry_and_real_ttft) ... ok
+test_ticket_replacement_confirmation_replay (test_agent.AgentTest.test_ticket_replacement_confirmation_replay) ... ok
+test_account_status_and_visibility (test_domain.DomainTests.test_account_status_and_visibility) ... ok
+test_concurrent_same_key (test_domain.DomainTests.test_concurrent_same_key) ... ok
+test_fault_is_limited_to_isolated_space (test_domain.DomainTests.test_fault_is_limited_to_isolated_space) ... ok
+test_write_lost_reply_and_reseed (test_domain.DomainTests.test_write_lost_reply_and_reseed) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 13.525s
+
+OK

@@ -1,0 +1,36 @@
+{
+  "suite": "dev",
+  "config": "baseline",
+  "timestamp_utc": "20261212T150927Z",
+  "repeats": 1,
+  "requested_workers": 4,
+  "restart_command": null,
+  "model_override": null,
+  "model_mode": "real",
+  "cases": [
+    "dev-01",
+    "dev-08",
+    "dev-12",
+    "dev-17",
+    "dev-21"
+  ],
+  "inputs_sha256": {
+    "data/cases_dev.jsonl": "6ac57f889acc294819b41077b18d2a113a8ce56d50e5aa6cbd2c756b24b72681",
+    "data/knowledge.jsonl": "93cc92b97059436f7b93ae801407b816ed42e13dcf5f752eb748ee3b31043d48",
+    "data/service_state.json": "571b6079805ef01ba11b5133d891bcad5383c476d8e473b35f4d6e5865575d4b"
+  },
+  "versions_sha256": {
+    "settings.json": "7c6b8713d375dde5de9331c8ad7f1a340a7e7fab29c52f939fe08c2fef51cc23",
+    "prompts.json": "dcc296242c3caf342d30990c73bc573aa510432d08d380d4e642f50fc067b77a",
+    "app.py": "07c811ff3fa4c671fd2a99cf79ede8d3cf2e3a6e531f4e1b0c2556fbd8ad5fde",
+    "storage.py": "bb235e24d593d86dc29b62f40cee4c0ff77a5fc68d3a8263f80aaba408c45276",
+    "model.py": "ca5e79a8425af7a0bae09bc504e08c8d40db5fb24bbaa8b2ada3004878200be7",
+    "domain.py": "3f6f8001d42a6eb242acc362cf240a88320840817a50b17beb513d98aa611676",
+    "eval/run.py": "d70dbec81622999a3907cf0da571485980f53e81ba901cdc2ee8d0ac1f63b8e6",
+    "eval/core.py": "d30957addbc4e61cad15c42ceb8b41268d2d10d75010fd4132fac542ecbdc910",
+    "eval/checks.py": "219ef155cd95e6cee3d2fdfbef5224e87ad0411f28e20920f020ef9d7436ad28"
+  },
+  "wall_seconds": 9.068,
+  "rental_usd_hour": 0.2567074074,
+  "estimated_rental_usd": 0.000647
+}
